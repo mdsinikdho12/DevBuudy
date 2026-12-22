@@ -1,368 +1,505 @@
-// ── Tool Icons ──
-const toolIcons = {
-  "btn-sites": `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="rgba(99,102,241,0.9)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>`,
-  "btn-color": `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="rgba(236,72,153,0.9)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>`,
-  "btn-pass": `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="rgba(16,185,129,0.9)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>`,
-  "btn-timestamp": `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="rgba(34,197,94,0.9)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>`,
-  "btn-css": `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="rgba(14,165,233,0.9)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>`,
-  "btn-settings": `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="rgba(156,163,175,0.9)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>`,
-  "btn-api": `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="rgba(245,158,11,0.9)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 20V10"/><path d="M12 20V4"/><path d="M6 20v-6"/></svg>`,
-  "btn-json": `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="rgba(59,130,246,0.9)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>`,
-  "btn-base64": `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="rgba(168,85,247,0.9)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 16 4-4-4-4"/><path d="m6 8-4 4 4 4"/><path d="m14.5 4-5 16"/></svg>`,
-  "btn-regex": `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="rgba(239,68,68,0.9)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>`,
-  "btn-jwt": `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="rgba(20,184,166,0.9)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>`,
-  "btn-storage": `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="rgba(251,146,60,0.9)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5V19A9 3 0 0 0 21 19V5"/><path d="M3 12A9 3 0 0 0 21 12"/></svg>`,
+const $ = id => document.getElementById(id);
+const icon = name => `<svg aria-hidden="true"><use href="#i-${name}"/></svg>`;
+const node = (tag, className = '', text = '') => {
+  const element = document.createElement(tag);
+  element.className = className;
+  element.textContent = text;
+  return element;
 };
+const store = {
+  get: keys => chrome.storage.local.get(keys),
+  set: values => chrome.storage.local.set(values)
+};
+const DEFAULT_AI = [
+  { name: 'ChatGPT', url: 'https://chatgpt.com/', logo: 'icons/openai.svg' },
+  { name: 'Gemini', url: 'https://gemini.google.com/', logo: 'icons/gemini-color.svg' },
+  { name: 'Claude', url: 'https://claude.ai/', logo: 'icons/claude-color.svg' },
+  { name: 'DeepSeek', url: 'https://chat.deepseek.com/', logo: 'icons/deepseek-color.svg' },
+  { name: 'Grok', url: 'https://grok.com/', logo: 'icons/grok.svg' }
+];
+const TOOLS = [
+  { id: 'json', name: 'JSON formatter', icon: 'braces' },
+  { id: 'base64', name: 'Base64', icon: 'binary' },
+  { id: 'jwt', name: 'JWT decoder', icon: 'badge' },
+  { id: 'regex', name: 'Regex tester', icon: 'regex' },
+  { id: 'password', name: 'Password', icon: 'key' },
+  { id: 'timestamp', name: 'Timestamp', icon: 'clock' },
+  { id: 'css', name: 'CSS units', icon: 'ruler' },
+  { id: 'color', name: 'Color picker', icon: 'palette' },
+  { id: 'api', name: 'API request', icon: 'globe' },
+  { id: 'storage', name: 'Page storage', icon: 'database' },
+  { id: 'url', name: 'URL encoder', icon: 'link' },
+  { id: 'hash', name: 'SHA-256 hash', icon: 'hash' },
+  { id: 'audit', name: 'Page audit', icon: 'badge' },
+  { id: 'contrast', name: 'Contrast checker', icon: 'palette' }
+];
+let state = { sites: [], folders: [], customAi: [] };
+let usage = {}, filter = 'all', expanded = false, currentTool = null;
+let toastTimer, undoAction = null, paletteItems = [], selectedIndex = 0;
 
-Object.entries(toolIcons).forEach(([id, svg]) => {
-  const iconDiv = document.querySelector(`#${id} .icon`);
-  if (iconDiv) iconDiv.innerHTML = svg;
-});
-
-// ── Screen Navigation ──
-function showScreen(id) {
-  document.querySelectorAll("#home-screen, .screen").forEach((el) => {
-    el.classList.add("hidden");
-  });
-  document.getElementById(id).classList.remove("hidden");
-  if (id === "sites-screen") loadSites();
-  if (id === "timestamp-screen") startTimestamp();
+function safeUrl(raw) {
+  try {
+    const url = new URL(raw);
+    return ['https:', 'http:'].includes(url.protocol) ? url.href : null;
+  } catch { return null; }
 }
-
-// ── Navigation Events ──
-const navMap = {
-  "btn-sites": "sites-screen",
-  "btn-color": "color-screen",
-  "btn-pass": "pass-screen",
-  "btn-api": "api-screen",
-  "btn-json": "json-screen",
-  "btn-base64": "base64-screen",
-  "btn-regex": "regex-screen",
-  "btn-jwt": "jwt-screen",
-  "btn-storage": "storage-screen",
-  "btn-timestamp": "timestamp-screen",
-  "btn-css": "css-screen",
-  "btn-settings": "settings-screen",
-  "back-sites": "home-screen",
-  "back-color": "home-screen",
-  "back-pass": "home-screen",
-  "back-api": "home-screen",
-  "back-json": "home-screen",
-  "back-base64": "home-screen",
-  "back-regex": "home-screen",
-  "back-jwt": "home-screen",
-  "back-storage": "home-screen",
-  "back-timestamp": "home-screen",
-  "back-css": "home-screen",
-  "back-settings": "home-screen",
-};
-
-Object.entries(navMap).forEach(([btnId, screenId]) => {
-  const el = document.getElementById(btnId);
-  if (el) el.addEventListener("click", () => showScreen(screenId));
+function showToast(message, undo) {
+  $('toast-text').textContent = message;
+  undoAction = undo || null;
+  $('undo-button').classList.toggle('hidden', !undo);
+  $('toast').classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { $('toast').classList.remove('show'); undoAction = null; }, undo ? 6000 : 3000);
+}
+$('undo-button').addEventListener('click', async () => {
+  if (!undoAction) return;
+  const action = undoAction;
+  undoAction = null;
+  try { await action(); showToast('Restored'); }
+  catch { showToast('Could not restore item'); }
 });
-
-// ── Save Sites ──
-function loadSites() {
-  const siteList = document.getElementById("site-list");
-  chrome.storage.local.get("sites", (result) => {
-    const sites = result.sites || [];
-    if (sites.length === 0) {
-      siteList.innerHTML = '<p class="empty">কোনো সাইট সেভ হয়নি</p>';
-      return;
-    }
-    siteList.innerHTML = "";
-    sites.forEach((site, index) => {
-      const domain = new URL(site.url).hostname;
-      const favicon = `https://www.google.com/s2/favicons?domain=${domain}&sz=32`;
-      const li = document.createElement("li");
-      li.innerHTML = `
-        <img src="${favicon}" width="16" height="16" style="border-radius:4px;flex-shrink:0;" onerror="this.style.display='none'"/>
-        <a href="${site.url}" target="_blank">${site.title}</a>
-        <button class="delete-btn" data-index="${index}">✕</button>
-      `;
-      siteList.appendChild(li);
+function openUrl(raw) {
+  const url = safeUrl(raw);
+  if (url) chrome.tabs.create({ url });
+  else showToast('Invalid URL');
+}
+async function persist() {
+  await store.set({ sites: state.sites, folders: state.folders, customAi: state.customAi });
+  render();
+}
+async function load() {
+  const data = await store.get(['sites', 'folders', 'customAi', 'toolUsage']);
+  state.sites = Array.isArray(data.sites) ? data.sites.map(site => ({ ...site, id: site.id || crypto.randomUUID() })) : [];
+  state.folders = Array.isArray(data.folders) ? data.folders : [];
+  state.customAi = Array.isArray(data.customAi) ? data.customAi : [];
+  usage = data.toolUsage && typeof data.toolUsage === 'object' ? data.toolUsage : {};
+  render();
+}
+function rankedTools() {
+  return [...TOOLS].sort((a, b) => (usage[b.id] || 0) - (usage[a.id] || 0) || TOOLS.indexOf(a) - TOOLS.indexOf(b));
+}
+function render() { renderAi(); renderTools(); renderFolders(); renderSites(); }
+function renderAi() {
+  const list = $('ai-grid');
+  list.replaceChildren();
+  [...DEFAULT_AI, ...state.customAi].forEach((item, index) => {
+    const card = node('div', 'ai-item');
+    card.setAttribute('role', 'button');
+    card.tabIndex = 0;
+    card.setAttribute('aria-label', `Open ${item.name}`);
+    const logo = node('span', 'ai-logo');
+    if (item.logo) {
+      const image = document.createElement('img');
+      image.src = item.logo;
+      image.alt = '';
+      image.onerror = () => { logo.innerHTML = icon('globe'); };
+      logo.append(image);
+    } else logo.innerHTML = icon('globe');
+    card.append(logo, node('span', 'label', item.name || 'Custom link'));
+    card.addEventListener('click', () => openUrl(item.url));
+    card.addEventListener('keydown', event => {
+      if (event.target !== card) return;
+      if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); openUrl(item.url); }
     });
-    document.querySelectorAll(".delete-btn").forEach((btn) => {
-      btn.addEventListener("click", (e) => {
-        const index = e.target.dataset.index;
-        chrome.storage.local.get("sites", (result) => {
-          const sites = result.sites || [];
-          sites.splice(index, 1);
-          chrome.storage.local.set({ sites }, () => loadSites());
-        });
+    if (index >= DEFAULT_AI.length) {
+      const remove = node('button', 'ai-remove');
+      remove.type = 'button';
+      remove.innerHTML = icon('close');
+      remove.setAttribute('aria-label', `Remove ${item.name}`);
+      remove.addEventListener('click', async event => {
+        event.stopPropagation();
+        const position = index - DEFAULT_AI.length;
+        const [removed] = state.customAi.splice(position, 1);
+        await persist();
+        showToast('AI link removed', async () => { state.customAi.splice(position, 0, removed); await persist(); });
       });
-    });
+      card.append(remove);
+    }
+    list.append(card);
   });
 }
-
-// ── Password Generator ──
-document.getElementById("btn-generate").addEventListener("click", () => {
-  let chars = "";
-  if (document.getElementById("opt-upper").checked)
-    chars += "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
-  if (document.getElementById("opt-lower").checked)
-    chars += "abcdefghijklmnopqrstuvwxyz";
-  if (document.getElementById("opt-number").checked) chars += "0123456789";
-  if (document.getElementById("opt-symbol").checked) chars += "!@#$%^&*";
-  if (!chars) {
-    document.getElementById("pass-output").textContent =
-      "কমপক্ষে একটা option বাছাই করুন";
+function renderTools() {
+  const query = $('site-search').value.trim().toLowerCase();
+  const list = $('tool-grid');
+  list.replaceChildren();
+  const matching = rankedTools().filter(tool => !query || tool.name.toLowerCase().includes(query));
+  const visible = query || expanded ? matching : matching.slice(0, 6);
+  visible.forEach((tool, index) => {
+    const button = node('button', 'tool-item');
+    button.type = 'button';
+    button.innerHTML = icon(tool.icon);
+    button.append(node('span', '', tool.name));
+    if (!query && !expanded) button.append(node('kbd', '', `${/Mac|iPhone|iPad/.test(navigator.platform) ? '⌥' : 'Alt+'}${index + 1}`));
+    button.title = `Open ${tool.name}${!query && !expanded ? ` (Alt+${index + 1})` : ''}`;
+    button.addEventListener('click', () => openTool(tool.id));
+    list.append(button);
+  });
+  $('tools-empty').classList.toggle('hidden', matching.length > 0);
+  list.classList.toggle('hidden', matching.length === 0);
+  $('show-all-tools').textContent = expanded ? 'Show less' : 'Show all';
+  $('show-all-tools').classList.toggle('hidden', !!query);
+}
+function renderFolders() {
+  const select = $('folder-filter');
+  select.replaceChildren();
+  [{ id: 'all', name: 'All pages' }, { id: '', name: 'Unfiled' }, ...state.folders].forEach(folder => {
+    if (typeof folder?.name !== 'string') return;
+    const option = node('option', '', folder.name);
+    option.value = folder.id;
+    select.append(option);
+  });
+  if (![...select.options].some(option => option.value === filter)) filter = 'all';
+  select.value = filter;
+  $('manage-folder').disabled = filter === 'all' || filter === '';
+}
+function renderSites() {
+  const query = $('site-search').value.trim().toLowerCase();
+  const list = $('site-list');
+  list.replaceChildren();
+  const matching = state.sites.filter(site => {
+    if (!site || !safeUrl(site.url)) return false;
+    const folderName = state.folders.find(folder => folder.id === site.folderId)?.name || '';
+    return (filter === 'all' || (site.folderId || '') === filter) &&
+      `${site.title || ''} ${site.url} ${folderName}`.toLowerCase().includes(query);
+  });
+  if (!matching.length) {
+    list.append(node('p', 'empty', query ? 'No matching pages' : state.sites.length ? 'No pages in this folder' : 'No saved pages yet. Save the current tab to begin.'));
     return;
   }
-  const length = parseInt(document.getElementById("pass-length").value);
-  let password = "";
-  for (let i = 0; i < length; i++)
-    password += chars[Math.floor(Math.random() * chars.length)];
-  document.getElementById("pass-output").textContent = password;
-});
-
-document.getElementById("btn-copy").addEventListener("click", () => {
-  const password = document.getElementById("pass-output").textContent;
-  navigator.clipboard.writeText(password).then(() => {
-    const btn = document.getElementById("btn-copy");
-    btn.textContent = "Copied!";
-    setTimeout(() => (btn.textContent = "Copy"), 2000);
-  });
-});
-
-// ── Color Picker ──
-document
-  .getElementById("btn-eyedropper")
-  .addEventListener("click", async () => {
-    const eyedropper = new EyeDropper();
-    try {
-      const result = await eyedropper.open();
-      const hex = result.sRGBHex;
-      const r = parseInt(hex.slice(1, 3), 16);
-      const g = parseInt(hex.slice(3, 5), 16);
-      const b = parseInt(hex.slice(5, 7), 16);
-      document.getElementById("color-preview").style.background = hex;
-      document.getElementById("hex-value").textContent = hex;
-      document.getElementById("rgb-value").textContent = `rgb(${r},${g},${b})`;
-    } catch (e) {}
-  });
-
-document.getElementById("btn-copy-color").addEventListener("click", () => {
-  const hex = document.getElementById("hex-value").textContent;
-  navigator.clipboard.writeText(hex).then(() => {
-    const btn = document.getElementById("btn-copy-color");
-    btn.textContent = "Copied!";
-    setTimeout(() => (btn.textContent = "Copy HEX"), 2000);
-  });
-});
-
-// ── API Tester ──
-document.getElementById("btn-send").addEventListener("click", async () => {
-  const method = document.getElementById("api-method").value;
-  const url = document.getElementById("api-url").value.trim();
-  const body = document.getElementById("api-body").value.trim();
-  const statusEl = document.getElementById("api-status");
-  const responseEl = document.getElementById("api-response");
-  if (!url) {
-    responseEl.textContent = "URL দিন!";
-    return;
-  }
-  responseEl.textContent = "Loading...";
-  statusEl.textContent = "";
-  statusEl.className = "api-status";
-  try {
-    const options = { method };
-    if ((method === "POST" || method === "PUT") && body) {
-      options.headers = { "Content-Type": "application/json" };
-      options.body = body;
-    }
-    const res = await fetch(url, options);
-    const text = await res.text();
-    statusEl.textContent = `${res.status} ${res.statusText}`;
-    statusEl.classList.add(res.ok ? "ok" : "error");
-    try {
-      responseEl.textContent = JSON.stringify(JSON.parse(text), null, 2);
-    } catch {
-      responseEl.textContent = text;
-    }
-  } catch (error) {
-    statusEl.textContent = "Error";
-    statusEl.classList.add("error");
-    responseEl.textContent = error.message;
-  }
-});
-
-// ── JSON Formatter ──
-document.getElementById("btn-format-json").addEventListener("click", () => {
-  const raw = document.getElementById("json-input").value.trim();
-  const output = document.getElementById("json-output");
-  try {
-    output.textContent = JSON.stringify(JSON.parse(raw), null, 2);
-  } catch {
-    output.textContent = "Invalid JSON!";
-  }
-});
-
-document.getElementById("btn-copy-json").addEventListener("click", () => {
-  navigator.clipboard
-    .writeText(document.getElementById("json-output").textContent)
-    .then(() => {
-      const btn = document.getElementById("btn-copy-json");
-      btn.textContent = "Copied!";
-      setTimeout(() => (btn.textContent = "Copy"), 2000);
+  matching.forEach(site => {
+    const row = node('div', 'site-row');
+    const open = node('button', 'site-open');
+    open.type = 'button';
+    open.setAttribute('aria-label', `Open ${site.title || site.url}`);
+    open.innerHTML = `<span class="site-glyph">${icon('globe')}</span>`;
+    const meta = node('span', 'site-meta');
+    meta.append(node('strong', '', site.title || site.url), node('small', '', new URL(site.url).hostname));
+    open.append(meta);
+    open.addEventListener('click', () => openUrl(site.url));
+    const actions = node('span', 'site-actions');
+    const move = iconButton('folder', `Organize ${site.title || site.url}`);
+    move.addEventListener('click', () => editSite(site));
+    const remove = iconButton('trash', `Remove ${site.title || site.url}`);
+    remove.addEventListener('click', async () => {
+      const position = state.sites.indexOf(site);
+      state.sites.splice(position, 1);
+      await persist();
+      showToast('Page removed', async () => { state.sites.splice(position, 0, site); await persist(); });
     });
-});
-
-// ── Base64 ──
-document.getElementById("btn-encode").addEventListener("click", () => {
-  const input = document.getElementById("base64-input").value;
-  try {
-    document.getElementById("base64-output").textContent = btoa(
-      unescape(encodeURIComponent(input)),
-    );
-  } catch {
-    document.getElementById("base64-output").textContent = "Error!";
-  }
-});
-
-document.getElementById("btn-decode").addEventListener("click", () => {
-  const input = document.getElementById("base64-input").value;
-  try {
-    document.getElementById("base64-output").textContent = decodeURIComponent(
-      escape(atob(input)),
-    );
-  } catch {
-    document.getElementById("base64-output").textContent = "Invalid Base64!";
-  }
-});
-
-// ── Regex Tester ──
-document.getElementById("btn-test-regex").addEventListener("click", () => {
-  const pattern = document.getElementById("regex-pattern").value;
-  const text = document.getElementById("regex-text").value;
-  const output = document.getElementById("regex-output");
-  try {
-    const regex = new RegExp(pattern, "g");
-    const matches = text.match(regex);
-    if (matches) {
-      output.textContent = `✅ ${matches.length} টা match পাওয়া গেছে:\n${matches.join("\n")}`;
-    } else {
-      output.textContent = "❌ কোনো match নেই";
-    }
-  } catch {
-    output.textContent = "Invalid Regex Pattern!";
-  }
-});
-
-// ── JWT Decoder ──
-document.getElementById("btn-decode-jwt").addEventListener("click", () => {
-  const token = document.getElementById("jwt-input").value.trim();
-  const output = document.getElementById("jwt-output");
-  try {
-    const parts = token.split(".");
-    if (parts.length !== 3) {
-      output.textContent = "Invalid JWT!";
-      return;
-    }
-    const header = JSON.parse(atob(parts[0]));
-    const payload = JSON.parse(
-      atob(parts[1].replace(/-/g, "+").replace(/_/g, "/")),
-    );
-    output.textContent = `HEADER:\n${JSON.stringify(header, null, 2)}\n\nPAYLOAD:\n${JSON.stringify(payload, null, 2)}`;
-  } catch {
-    output.textContent = "Invalid JWT Token!";
-  }
-});
-
-// ── Local Storage ──
-document.getElementById("btn-load-storage").addEventListener("click", () => {
-  chrome.tabs.query({ active: true, currentWindow: true }, (tabs) => {
-    chrome.scripting.executeScript(
-      {
-        target: { tabId: tabs[0].id },
-        func: () => {
-          const data = {};
-          for (let i = 0; i < localStorage.length; i++) {
-            const key = localStorage.key(i);
-            data[key] = localStorage.getItem(key);
-          }
-          return data;
-        },
-      },
-      (results) => {
-        const storageList = document.getElementById("storage-list");
-        const data = results?.[0]?.result || {};
-        const keys = Object.keys(data);
-        if (keys.length === 0) {
-          storageList.innerHTML = '<p class="empty">কোনো data নেই</p>';
-          return;
-        }
-        storageList.innerHTML = keys
-          .map(
-            (key) => `
-        <div class="storage-item">
-          <div class="storage-key">${key}</div>
-          <div class="storage-value">${data[key]}</div>
-        </div>
-      `,
-          )
-          .join("");
-      },
-    );
+    actions.append(move, remove);
+    row.append(open, actions);
+    list.append(row);
   });
-});
-
-// ── Timestamp ──
-let tsInterval;
-function startTimestamp() {
-  clearInterval(tsInterval);
-  const el = document.getElementById("current-ts");
-  const update = () => {
-    el.textContent = Math.floor(Date.now() / 1000);
+}
+function iconButton(name, label) {
+  const button = node('button', 'icon-button');
+  button.type = 'button';
+  button.innerHTML = icon(name);
+  button.setAttribute('aria-label', label);
+  button.title = label;
+  return button;
+}
+function showForm(title, fields, onSubmit, extraAction) {
+  $('form-title').textContent = title;
+  const form = $('form-fields');
+  form.replaceChildren();
+  fields.forEach(field => {
+    const label = node('label');
+    label.append(node('span', 'field-label', field.label));
+    const input = node(field.options ? 'select' : 'input', 'field');
+    input.name = field.name;
+    input.required = field.required !== false;
+    if (field.options) field.options.forEach(choice => {
+      const option = node('option', '', choice.label);
+      option.value = choice.value;
+      input.append(option);
+    });
+    else { input.type = field.type || 'text'; input.placeholder = field.placeholder || ''; }
+    input.value = field.value || '';
+    label.append(input);
+    form.append(label);
+  });
+  const submit = node('button', 'action-button', 'Save');
+  submit.type = 'submit';
+  form.append(submit);
+  if (extraAction) form.append(extraAction);
+  form.onsubmit = async event => {
+    event.preventDefault();
+    try { await onSubmit(Object.fromEntries(new FormData(form))); $('form-dialog').close(); }
+    catch (error) { showToast(error.message); }
   };
-  update();
-  tsInterval = setInterval(update, 1000);
+  $('form-dialog').showModal();
+  form.querySelector('.field')?.focus();
 }
-
-document.getElementById("btn-convert-ts").addEventListener("click", () => {
-  const ts = parseInt(document.getElementById("ts-input").value);
-  const output = document.getElementById("ts-output");
-  if (!ts) {
-    output.textContent = "Timestamp দিন!";
+function folderOptions() {
+  return [{ value: '', label: 'Unfiled' }, ...state.folders.map(folder => ({ value: folder.id, label: folder.name }))];
+}
+function editSite(site) {
+  showForm('Organize page', [
+    { name: 'title', label: 'Title', value: site.title || '' },
+    { name: 'folderId', label: 'Folder', value: site.folderId || '', options: folderOptions() }
+  ], async values => { site.title = values.title.trim() || site.title; site.folderId = values.folderId; await persist(); showToast('Page updated'); });
+}
+function manageFolder() {
+  const folder = state.folders.find(item => item.id === filter);
+  if (!folder) return;
+  const remove = node('button', 'secondary-button', 'Delete folder');
+  remove.type = 'button';
+  remove.addEventListener('click', async () => {
+    const position = state.folders.indexOf(folder);
+    const affected = state.sites.filter(site => site.folderId === folder.id);
+    affected.forEach(site => { site.folderId = ''; });
+    state.folders.splice(position, 1);
+    filter = 'all';
+    await persist();
+    $('form-dialog').close();
+    showToast('Folder deleted; pages moved to Unfiled', async () => {
+      state.folders.splice(position, 0, folder);
+      affected.forEach(site => { site.folderId = folder.id; });
+      filter = folder.id;
+      await persist();
+    });
+  });
+  showForm('Manage folder', [{ name: 'name', label: 'Folder name', value: folder.name }], async values => {
+    const name = values.name.trim();
+    if (!name) throw Error('Enter a folder name');
+    if (state.folders.some(item => item.id !== folder.id && item.name.toLowerCase() === name.toLowerCase())) throw Error('Folder already exists');
+    folder.name = name;
+    await persist();
+    showToast('Folder renamed');
+  }, remove);
+}
+async function saveCurrentTab() {
+  try {
+    const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
+    const url = safeUrl(tab?.url);
+    if (!url) return showToast('This tab cannot be saved');
+    if (state.sites.some(site => site.url === url)) return showToast('This page is already saved');
+    state.sites.unshift({ id: crypto.randomUUID(), url, title: tab.title || new URL(url).hostname, folderId: filter === 'all' ? '' : filter });
+    await persist();
+    showToast('Page saved');
+  } catch { showToast('Could not read the current tab'); }
+}
+async function copyPageLink() {
+  try {
+    const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
+    const url = safeUrl(tab?.url);
+    if (!url) return showToast('Open a web page first');
+    const title = (tab.title || new URL(url).hostname).replace(/[\[\]\\]/g, '\\$&');
+    await navigator.clipboard.writeText(`[${title}](${url})`);
+    showToast('Markdown link copied');
+  } catch { showToast('Could not copy page link'); }
+}
+$('site-search').addEventListener('input', () => { renderTools(); renderSites(); });
+$('folder-filter').addEventListener('change', event => { filter = event.target.value; renderFolders(); renderSites(); });
+$('show-all-tools').addEventListener('click', () => { expanded = !expanded; renderTools(); });
+$('save-current').addEventListener('click', saveCurrentTab);
+$('copy-page-link').addEventListener('click', copyPageLink);
+$('manage-folder').addEventListener('click', manageFolder);
+$('new-folder').addEventListener('click', () => showForm('New folder', [{ name: 'name', label: 'Folder name', placeholder: 'e.g. Project references' }], async values => {
+  const name = values.name.trim();
+  if (!name) throw Error('Enter a folder name');
+  if (state.folders.some(folder => folder.name.toLowerCase() === name.toLowerCase())) throw Error('Folder already exists');
+  filter = crypto.randomUUID();
+  state.folders.push({ id: filter, name });
+  await persist();
+  showToast('Folder created');
+}));
+$('add-ai').addEventListener('click', () => showForm('Add AI link', [
+  { name: 'name', label: 'Name', placeholder: 'Assistant name' },
+  { name: 'url', label: 'URL', type: 'url', placeholder: 'https://example.com' }
+], async values => {
+  const url = safeUrl(values.url);
+  if (!url) throw Error('Use a valid http or https URL');
+  state.customAi.push({ name: values.name.trim(), url, icon: '', color: '' });
+  await persist();
+  showToast('AI link added');
+}));
+$('open-shortcuts').addEventListener('click', () => chrome.tabs.create({ url: 'chrome://extensions/shortcuts' }));
+$('close-form').addEventListener('click', () => $('form-dialog').close());
+$('back-tool').addEventListener('click', backTool);
+function backTool() {
+  if (!currentTool) return;
+  currentTool = null;
+  $('detail-screen').classList.add('hidden');
+  $('home-screen').classList.remove('hidden');
+  renderTools();
+  $('site-search').focus();
+}
+function toolHtml(id) {
+  const text = placeholder => `<textarea id="input" aria-label="Input" placeholder="${placeholder}"></textarea>`;
+  const output = '<pre class="result" id="result" aria-live="polite">Result appears here.</pre>';
+  const button = (name, label, secondary = false) => `<button class="${secondary ? 'secondary-button' : 'action-button'}" id="${name}" type="button">${label}</button>`;
+  switch (id) {
+    case 'json': return text('Paste JSON') + button('run', 'Format JSON') + button('compact', 'Minify', true) + button('copy', 'Copy result', true) + output;
+    case 'base64': return text('Enter text') + button('run', 'Encode') + button('decode', 'Decode', true) + button('copy', 'Copy result', true) + output;
+    case 'jwt': return text('Paste a JWT token') + button('run', 'Decode token') + output + '<p class="status">Decoded content is not signature verified.</p>';
+    case 'regex': return '<input class="field" id="pattern" aria-label="Regular expression" placeholder="Regular expression"><input class="field" id="flags" aria-label="Flags" placeholder="Flags, e.g. gi" value="g">' + text('Text to test') + button('run', 'Find matches') + output;
+    case 'password': return '<label class="field-label" for="length">Length (8–128)</label><input class="field" id="length" type="number" min="8" max="128" value="20"><label class="check-row">Uppercase <input type="checkbox" id="upper" checked></label><label class="check-row">Lowercase <input type="checkbox" id="lower" checked></label><label class="check-row">Numbers <input type="checkbox" id="numbers" checked></label><label class="check-row">Symbols <input type="checkbox" id="symbols" checked></label>' + button('run', 'Generate password') + button('copy', 'Copy password', true) + output;
+    case 'timestamp': return '<input class="field" id="input" type="number" aria-label="Unix timestamp" placeholder="Unix seconds or milliseconds">' + button('run', 'Convert') + button('now', 'Use current time', true) + output;
+    case 'css': return '<div class="field-row"><input class="field" id="input" type="number" aria-label="Value" placeholder="Value"><select class="field" id="from" aria-label="From unit"><option>px</option><option>rem</option><option>em</option></select><select class="field" id="to" aria-label="To unit"><option>rem</option><option>px</option><option>em</option></select></div><label class="field-label" for="base">Base font size in px</label><input class="field" id="base" type="number" value="16">' + button('run', 'Convert') + output;
+    case 'color': return '<input class="field" type="color" id="input" aria-label="Choose color" value="#0066cc">' + button('run', 'Get color values') + output;
+    case 'api': return '<div class="field-row"><select class="field" id="method" aria-label="HTTP method"><option>GET</option><option>POST</option><option>PUT</option><option>PATCH</option><option>DELETE</option></select><input class="field" id="url" type="url" aria-label="Request URL" placeholder="https://api.example.com"></div>' + text('Optional JSON request body') + button('run', 'Send request') + output;
+    case 'storage': return button('run', 'Load current page storage') + output;
+    case 'url': return text('Enter text') + button('run', 'Encode component') + button('decode', 'Decode component', true) + button('copy', 'Copy result', true) + output;
+    case 'hash': return text('Enter text') + button('run', 'Create SHA-256 hash') + button('copy', 'Copy result', true) + output;
+    case 'audit': return '<p class="status">Check metadata, headings, image alt text, and button names on the current page.</p>' + button('run', 'Analyze current page') + button('copy', 'Copy report', true) + output;
+    case 'contrast': return '<div class="field-row"><label class="color-field"><span>Text</span><input type="color" id="foreground" value="#1d1d1f" aria-label="Text color"></label><label class="color-field"><span>Background</span><input type="color" id="background" value="#ffffff" aria-label="Background color"></label></div><div id="contrast-preview" class="contrast-preview">Readable text preview</div>' + button('run', 'Check contrast') + button('copy', 'Copy result', true) + output;
+  }
+}
+function bind(id, action) { $(id)?.addEventListener('click', action); }
+function setResult(value, status = '') {
+  const result = $('result');
+  result.textContent = String(value);
+  result.className = `result ${status || (String(value).startsWith('Error:') ? 'error' : '')}`;
+}
+function toolValue() { return $('input')?.value || ''; }
+function openTool(id) {
+  const tool = TOOLS.find(item => item.id === id);
+  if (!tool) return;
+  currentTool = id;
+  usage[id] = (usage[id] || 0) + 1;
+  store.set({ toolUsage: usage }).catch(() => {});
+  $('tool-title').textContent = tool.name;
+  $('tool-body').innerHTML = `<div class="tool-body">${toolHtml(id)}</div>`;
+  $('home-screen').classList.add('hidden');
+  $('detail-screen').classList.remove('hidden');
+  $('detail-screen').scrollTop = 0;
+  bind('run', () => runTool(id));
+  bind('decode', () => runTool(id, 'decode'));
+  bind('compact', () => runTool(id, 'compact'));
+  bind('now', () => { $('input').value = String(Math.floor(Date.now() / 1000)); runTool('timestamp'); });
+  if (id === 'contrast') {
+    for (const field of ['foreground', 'background']) $(field).addEventListener('input', () => runTool('contrast'));
+    runTool('contrast');
+  }
+  bind('copy', async () => {
+    const result = $('result');
+    if (!result || result.classList.contains('error') || result.textContent === 'Result appears here.') return showToast('Generate a result first');
+    try { await navigator.clipboard.writeText(result.textContent); showToast('Copied'); }
+    catch { showToast('Copy failed'); }
+  });
+  ($('input') || $('back-tool')).focus();
+}
+function buildPalette(query) {
+  const term = query.trim().toLowerCase();
+  const items = [];
+  for (const tool of rankedTools()) if (!term || tool.name.toLowerCase().includes(term)) items.push({ label: tool.name, kind: 'Tool', icon: tool.icon, action: () => openTool(tool.id) });
+  for (const assistant of [...DEFAULT_AI, ...state.customAi]) if (!term || assistant.name?.toLowerCase().includes(term)) items.push({ label: assistant.name, kind: 'AI', icon: 'globe', action: () => openUrl(assistant.url) });
+  for (const site of state.sites) if (safeUrl(site?.url) && (!term || `${site.title || ''} ${site.url}`.toLowerCase().includes(term))) items.push({ label: site.title || site.url, kind: 'Page', icon: 'globe', action: () => openUrl(site.url) });
+  if (!term || 'save current tab'.includes(term)) items.push({ label: 'Save current tab', kind: 'Action', icon: 'plus', action: saveCurrentTab });
+  if (!term || 'copy page as markdown link'.includes(term)) items.push({ label: 'Copy page as Markdown link', kind: 'Action', icon: 'link', action: copyPageLink });
+  return items.slice(0, 50);
+}
+function renderPalette() {
+  paletteItems = buildPalette($('palette-input').value);
+  selectedIndex = Math.min(selectedIndex, Math.max(0, paletteItems.length - 1));
+  const results = $('palette-results');
+  results.replaceChildren();
+  if (!paletteItems.length) { results.append(node('p', 'empty', 'No matching commands')); return; }
+  paletteItems.forEach((item, index) => {
+    const button = node('button', 'palette-item');
+    button.type = 'button';
+    button.role = 'option';
+    button.setAttribute('aria-selected', String(index === selectedIndex));
+    button.innerHTML = icon(item.icon);
+    button.append(node('span', '', item.label), node('small', '', item.kind));
+    button.addEventListener('mouseenter', () => { selectedIndex = index; updatePaletteSelection(); });
+    button.addEventListener('click', () => activatePalette(index));
+    results.append(button);
+  });
+}
+function updatePaletteSelection() {
+  [...$('palette-results').children].forEach((element, index) => element.setAttribute('aria-selected', String(index === selectedIndex)));
+  $('palette-results').children[selectedIndex]?.scrollIntoView({ block: 'nearest' });
+}
+function activatePalette(index) {
+  const item = paletteItems[index];
+  if (!item) return;
+  $('palette').close();
+  item.action();
+}
+function openPalette() {
+  if ($('palette').open) return;
+  $('palette-input').value = '';
+  selectedIndex = 0;
+  renderPalette();
+  $('palette').showModal();
+  $('palette-input').focus();
+}
+$('palette-input').addEventListener('input', () => { selectedIndex = 0; renderPalette(); });
+$('palette-input').addEventListener('keydown', event => {
+  if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+    event.preventDefault();
+    if (!paletteItems.length) return;
+    selectedIndex = (selectedIndex + (event.key === 'ArrowDown' ? 1 : -1) + paletteItems.length) % paletteItems.length;
+    updatePaletteSelection();
+  } else if (event.key === 'Enter') { event.preventDefault(); activatePalette(selectedIndex); }
+});
+$('close-palette').addEventListener('click', () => $('palette').close());
+document.addEventListener('keydown', event => {
+  if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') { event.preventDefault(); openPalette(); return; }
+  const quickKey = event.code?.match(/^Digit([1-6])$/)?.[1] || (event.key.match(/^[1-6]$/) ? event.key : null);
+  if (event.altKey && quickKey && !$('form-dialog').open && !$('palette').open) {
+    event.preventDefault();
+    openTool(rankedTools()[Number(quickKey) - 1].id);
     return;
   }
-  const date = new Date(ts * 1000);
-  output.textContent = `Local: ${date.toLocaleString()}\nUTC: ${date.toUTCString()}\nISO: ${date.toISOString()}`;
+  if (event.key === 'Escape' && !$('form-dialog').open && !$('palette').open && currentTool) { event.preventDefault(); backTool(); }
 });
-
-// ── CSS Unit Converter ──
-document.getElementById("btn-convert-css").addEventListener("click", () => {
-  const value = parseFloat(document.getElementById("css-value").value);
-  const from = document.getElementById("css-from").value;
-  const to = document.getElementById("css-to").value;
-  const base = parseFloat(document.getElementById("base-font").value) || 16;
-  const output = document.getElementById("css-output");
-  if (!value) {
-    output.textContent = "Value দিন!";
-    return;
-  }
-  let px;
-  if (from === "px") px = value;
-  else if (from === "rem") px = value * base;
-  else if (from === "em") px = value * base;
-  let result;
-  if (to === "px") result = px;
-  else if (to === "rem") result = px / base;
-  else if (to === "em") result = px / base;
-  output.textContent = `${value}${from} = ${result.toFixed(4)}${to}`;
-});
-
-// ── Settings ──
-document.getElementById("btn-change-shortcut").addEventListener("click", () => {
-  chrome.tabs.create({ url: "chrome://extensions/shortcuts" });
-});
-
-chrome.storage.local.get("showSaveBtn", (result) => {
-  document.getElementById("toggle-save-btn").checked =
-    result.showSaveBtn !== false;
-});
-
-document.getElementById("toggle-save-btn").addEventListener("change", (e) => {
-  chrome.storage.local.set({ showSaveBtn: e.target.checked });
-});
+async function runPageAudit() {
+  setResult('Analyzing current page…', 'loading');
+  try {
+    const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
+    if (!safeUrl(tab?.url)) throw Error('Open an http or https page first');
+    const [entry] = await chrome.scripting.executeScript({ target: { tabId: tab.id }, func: () => {
+      const meta = name => document.querySelector(`meta[name="${name}"]`)?.content?.trim() || '';
+      const images = [...document.images];
+      const buttons = [...document.querySelectorAll('button, [role="button"]')];
+      return {
+        title: document.title.trim(),
+        description: meta('description'),
+        canonical: document.querySelector('link[rel="canonical"]')?.href || '',
+        language: document.documentElement.lang || '',
+        viewport: meta('viewport'),
+        headings: [...document.querySelectorAll('h1, h2, h3')].slice(0, 20).map(el => `${el.tagName}: ${el.textContent.trim().replace(/\s+/g, ' ').slice(0, 100)}`),
+        h1Count: document.querySelectorAll('h1').length,
+        imageCount: images.length,
+        imagesMissingAlt: images.filter(img => !img.hasAttribute('alt')).length,
+        buttonsMissingName: buttons.filter(button => !button.textContent.trim() && !button.getAttribute('aria-label') && !button.getAttribute('title') && !button.querySelector('img[alt]')).length
+      };
+    } });
+    const data = entry?.result;
+    if (!data) throw Error('Could not inspect this page');
+    const checks = [
+      `${data.title ? '✓' : '!' } Title: ${data.title || 'Missing'}`,
+      `${data.description ? '✓' : '!' } Description: ${data.description || 'Missing'}`,
+      `${data.canonical ? '✓' : '!' } Canonical: ${data.canonical || 'Missing'}`,
+      `${data.language ? '✓' : '!' } Language: ${data.language || 'Missing'}`,
+      `${data.viewport ? '✓' : '!' } Viewport: ${data.viewport || 'Missing'}`,
+      `${data.h1Count === 1 ? '✓' : '!' } H1 headings: ${data.h1Count}`,
+      `${data.imagesMissingAlt ? '!' : '✓'} Images without alt: ${data.imagesMissingAlt} of ${data.imageCount}`,
+      `${data.buttonsMissingName ? '!' : '✓'} Buttons without name: ${data.buttonsMissingName}`,
+      '', 'HEADINGS', ...(data.headings.length ? data.headings : ['None found'])
+    ];
+    setResult(checks.join('\n'));
+  } catch (error) { setResult(`Error: ${error.message}`); }
+}
+function runContrast() {
+  const foreground = $('foreground').value;
+  const background = $('background').value;
+  $('contrast-preview').style.color = foreground;
+  $('contrast-preview').style.backgroundColor = background;
+  const luminance = hex => {
+    const channels = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16) / 255);
+    return channels.map(c => c <= .04045 ? c / 12.92 : ((c + .055) / 1.055) ** 2.4).reduce((sum, value, i) => sum + value * [.2126, .7152, .0722][i], 0);
+  };
+  const a = luminance(foreground), b = luminance(background);
+  const ratio = (Math.max(a, b) + .05) / (Math.min(a, b) + .05);
+  setResult(`${foreground.toUpperCase()} on ${background.toUpperCase()}\nContrast ${ratio.toFixed(2)}:1\nAA normal text: ${ratio >= 4.5 ? 'Pass' : 'Fail'}\nAA large text: ${ratio >= 3 ? 'Pass' : 'Fail'}\nAAA normal text: ${ratio >= 7 ? 'Pass' : 'Fail'}`);
+}
+const isMac = /Mac|iPhone|iPad/.test(navigator.platform);
+$('search-hint').textContent = isMac ? '⌘ K' : 'Ctrl K';
+load().then(() => $('site-search').focus()).catch(() => showToast('Could not load saved data'));
+async function runTool(id,mode=''){if(id==='audit')return runPageAudit();if(id==='contrast')return runContrast();try{const raw=toolValue();switch(id){case'json':setResult(JSON.stringify(JSON.parse(raw),null,mode==='compact'?0:2));break;case'base64':if(mode==='decode'){const binary=atob(raw.trim());setResult(new TextDecoder('utf-8',{fatal:true}).decode(Uint8Array.from(binary,c=>c.charCodeAt(0))));}else{const bytes=new TextEncoder().encode(raw);setResult(btoa(Array.from(bytes,b=>String.fromCharCode(b)).join('')));}break;case'jwt':{const parts=raw.trim().split('.');if(parts.length!==3)throw Error('JWT must have three parts');const decode=s=>JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0))));setResult('HEADER\n'+JSON.stringify(decode(parts[0]),null,2)+'\n\nPAYLOAD\n'+JSON.stringify(decode(parts[1]),null,2));break;}case'regex':{const pattern=$('pattern').value,flags=$('flags').value;const re=new RegExp(pattern,flags);const matches=[...raw.matchAll(new RegExp(re.source,flags.includes('g')?flags:flags+'g'))].slice(0,100);setResult(matches.length?matches.map((m,i)=>`${i+1}. ${m[0]} @ ${m.index}`).join('\n'):'No matches');break;}case'password':{const n=Number($('length').value);if(!Number.isInteger(n)||n<8||n>128)throw Error('Length must be 8–128');const sets=[['upper','ABCDEFGHIJKLMNOPQRSTUVWXYZ'],['lower','abcdefghijklmnopqrstuvwxyz'],['numbers','0123456789'],['symbols','!@#$%^&*()-_=+?']].filter(([key])=>$(key).checked).map(([,s])=>s);if(!sets.length)throw Error('Select at least one character set');const random=max=>{const limit=256-(256%max),b=new Uint8Array(1);do{crypto.getRandomValues(b);}while(b[0]>=limit);return b[0]%max;};const all=sets.join('');const chars=sets.map(s=>s[random(s.length)]);while(chars.length<n)chars.push(all[random(all.length)]);for(let i=chars.length-1;i>0;i--){const j=random(i+1);[chars[i],chars[j]]=[chars[j],chars[i]];}setResult(chars.join(''));break;}case'timestamp':{const n=Number(raw);if(!raw.trim()||!Number.isFinite(n))throw Error('Enter a timestamp');const d=new Date(Math.abs(n)>1e11?n:n*1000);if(Number.isNaN(d.getTime()))throw Error('Invalid timestamp');setResult(`Local: ${d.toLocaleString()}\nUTC: ${d.toUTCString()}\nISO: ${d.toISOString()}`);break;}case'css':{const n=Number(raw),base=Number($('base').value),from=$('from').value,to=$('to').value;if(!raw.trim()||!Number.isFinite(n)||!Number.isFinite(base)||base<=0)throw Error('Enter a value and positive base size');const px=from==='px'?n:n*base;setResult(`${n}${from} = ${Number((to==='px'?px:px/base).toFixed(5))}${to}`);break;}case'color':{const h=raw;const rgb=[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));setResult(`${h.toUpperCase()}\nrgb(${rgb.join(', ')})\nhsl(${rgbToHsl(...rgb)})`);break;}case'api':{const url=safeUrl($('url').value);if(!url)throw Error('Enter a valid http or https URL');const method=$('method').value,body=raw.trim();const options={method};if(body&&method!=='GET'){JSON.parse(body);options.headers={'Content-Type':'application/json'};options.body=body;}setResult('Sending…', 'loading');const start=performance.now();const response=await fetch(url,options);const text=await response.text();let formatted=text;try{formatted=JSON.stringify(JSON.parse(text),null,2);}catch{}setResult(`${response.status} ${response.statusText} · ${Math.round(performance.now()-start)} ms\n\n${formatted.slice(0,50000)}`);break;}case'storage':{const [tab]=await chrome.tabs.query({active:true,currentWindow:true});if(!safeUrl(tab?.url))throw Error('Open a web page first');const result=await chrome.scripting.executeScript({target:{tabId:tab.id},func:()=>Object.fromEntries(Object.entries(localStorage))});setResult(JSON.stringify(result?.[0]?.result||{},null,2));break;}case'url':setResult(mode==='decode'?decodeURIComponent(raw):encodeURIComponent(raw));break;case'hash':{const hash=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(raw));setResult(Array.from(new Uint8Array(hash),b=>b.toString(16).padStart(2,'0')).join(''));break;}}}catch(err){setResult(`Error: ${err.message}`);}}
+function rgbToHsl(r,g,b){r/=255;g/=255;b/=255;const max=Math.max(r,g,b),min=Math.min(r,g,b),d=max-min;let h=0,s=0,l=(max+min)/2;if(d){s=d/(1-Math.abs(2*l-1));switch(max){case r:h=((g-b)/d)%6;break;case g:h=(b-r)/d+2;break;default:h=(r-g)/d+4;}h*=60;if(h<0)h+=360;}return `${Math.round(h)} ${Math.round(s*100)}% ${Math.round(l*100)}%`;}

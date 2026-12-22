@@ -1,403 +1,53 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>DevBuddy</title>
-    <link rel="stylesheet" href="popup.css" />
-  </head>
-  <body>
-    <div class="wrapper">
-      <div id="home-screen">
-        <div class="header">
-          <span class="title">DevBuddy</span>
-          <span class="version">v1.0</span>
-        </div>
-
-        <!-- Group 1: Tools -->
-        <div class="section-label">🛠 Tools</div>
-        <div class="grid">
-          <div class="icon-btn" id="btn-sites">
-            <div
-              class="icon"
-              style="
-                background: rgba(99, 102, 241, 0.25);
-                border-color: rgba(99, 102, 241, 0.3);
-              "></div>
-            <span class="icon-label">Save Sites</span>
-          </div>
-          <div class="icon-btn" id="btn-color">
-            <div
-              class="icon"
-              style="
-                background: rgba(236, 72, 153, 0.2);
-                border-color: rgba(236, 72, 153, 0.3);
-              "></div>
-            <span class="icon-label">Color</span>
-          </div>
-          <div class="icon-btn" id="btn-pass">
-            <div
-              class="icon"
-              style="
-                background: rgba(16, 185, 129, 0.2);
-                border-color: rgba(16, 185, 129, 0.3);
-              "></div>
-            <span class="icon-label">Password</span>
-          </div>
-          <div class="icon-btn" id="btn-timestamp">
-            <div
-              class="icon"
-              style="
-                background: rgba(34, 197, 94, 0.2);
-                border-color: rgba(34, 197, 94, 0.3);
-              "></div>
-            <span class="icon-label">Timestamp</span>
-          </div>
-          <div class="icon-btn" id="btn-css">
-            <div
-              class="icon"
-              style="
-                background: rgba(14, 165, 233, 0.2);
-                border-color: rgba(14, 165, 233, 0.3);
-              "></div>
-            <span class="icon-label">CSS Unit</span>
-          </div>
-          <div class="icon-btn" id="btn-settings">
-            <div
-              class="icon"
-              style="
-                background: rgba(156, 163, 175, 0.2);
-                border-color: rgba(156, 163, 175, 0.3);
-              "></div>
-            <span class="icon-label">Settings</span>
-          </div>
-        </div>
-
-        <!-- Group 2: Dev Tools -->
-        <div class="section-label" style="margin-top: 16px">⚡ Dev Tools</div>
-        <div class="grid">
-          <div class="icon-btn" id="btn-api">
-            <div
-              class="icon"
-              style="
-                background: rgba(245, 158, 11, 0.2);
-                border-color: rgba(245, 158, 11, 0.3);
-              "></div>
-            <span class="icon-label">API Tester</span>
-          </div>
-          <div class="icon-btn" id="btn-json">
-            <div
-              class="icon"
-              style="
-                background: rgba(59, 130, 246, 0.2);
-                border-color: rgba(59, 130, 246, 0.3);
-              "></div>
-            <span class="icon-label">JSON</span>
-          </div>
-          <div class="icon-btn" id="btn-base64">
-            <div
-              class="icon"
-              style="
-                background: rgba(168, 85, 247, 0.2);
-                border-color: rgba(168, 85, 247, 0.3);
-              "></div>
-            <span class="icon-label">Base64</span>
-          </div>
-          <div class="icon-btn" id="btn-regex">
-            <div
-              class="icon"
-              style="
-                background: rgba(239, 68, 68, 0.2);
-                border-color: rgba(239, 68, 68, 0.3);
-              "></div>
-            <span class="icon-label">Regex</span>
-          </div>
-          <div class="icon-btn" id="btn-jwt">
-            <div
-              class="icon"
-              style="
-                background: rgba(20, 184, 166, 0.2);
-                border-color: rgba(20, 184, 166, 0.3);
-              "></div>
-            <span class="icon-label">JWT</span>
-          </div>
-          <div class="icon-btn" id="btn-storage">
-            <div
-              class="icon"
-              style="
-                background: rgba(251, 146, 60, 0.2);
-                border-color: rgba(251, 146, 60, 0.3);
-              "></div>
-            <span class="icon-label">Storage</span>
-          </div>
-        </div>
-
-       
-      <!-- Saved Sites Screen -->
-      <div id="sites-screen" class="screen hidden">
-        <div class="header">
-          <button class="back-btn" id="back-sites">← Back</button
-          ><span class="title">Save Sites</span>
-        </div>
-        <ul id="site-list"></ul>
-      </div>
-
-      <!-- Color Screen -->
-      <div id="color-screen" class="screen hidden">
-        <div class="header">
-          <button class="back-btn" id="back-color">← Back</button
-          ><span class="title">Color Picker</span>
-        </div>
-        <div id="color-preview" class="color-preview"></div>
-        <div class="pass-row">
-          <span class="pass-label">HEX</span><span id="hex-value">#000000</span>
-        </div>
-        <div class="pass-row">
-          <span class="pass-label">RGB</span
-          ><span id="rgb-value">rgb(0,0,0)</span>
-        </div>
-        <button class="pass-btn" id="btn-eyedropper">Pick Color</button>
-        <button class="pass-btn secondary" id="btn-copy-color">Copy HEX</button>
-      </div>
-
-      <!-- Password Screen -->
-      <div id="pass-screen" class="screen hidden">
-        <div class="header">
-          <button class="back-btn" id="back-pass">← Back</button
-          ><span class="title">Password Generator</span>
-        </div>
-        <div class="pass-output" id="pass-output">
-          আপনার password এখানে দেখাবে
-        </div>
-        <div class="pass-row">
-          <span class="pass-label">দৈর্ঘ্য</span
-          ><input
-            class="input-number"
-            id="pass-length"
-            type="number"
-            value="12"
-            min="6"
-            max="32" />
-        </div>
-        <div class="pass-row">
-          <span class="pass-label">বড় হাতের A-Z</span
-          ><input type="checkbox" id="opt-upper" checked />
-        </div>
-        <div class="pass-row">
-          <span class="pass-label">ছোট হাতের a-z</span
-          ><input type="checkbox" id="opt-lower" checked />
-        </div>
-        <div class="pass-row">
-          <span class="pass-label">সংখ্যা 0-9</span
-          ><input type="checkbox" id="opt-number" checked />
-        </div>
-        <div class="pass-row">
-          <span class="pass-label">চিহ্ন !@#$%</span
-          ><input type="checkbox" id="opt-symbol" />
-        </div>
-        <button class="pass-btn" id="btn-generate">Generate</button>
-        <button class="pass-btn secondary" id="btn-copy">Copy</button>
-      </div>
-
-      <!-- API Tester Screen -->
-      <div id="api-screen" class="screen hidden">
-        <div class="header">
-          <button class="back-btn" id="back-api">← Back</button
-          ><span class="title">API Tester</span>
-        </div>
-        <div class="api-row">
-          <select class="method-select" id="api-method">
-            <option>GET</option>
-            <option>POST</option>
-            <option>PUT</option>
-            <option>DELETE</option>
-          </select>
-          <input
-            class="api-url-input"
-            id="api-url"
-            type="text"
-            placeholder="https://api.example.com" />
-        </div>
-        <textarea
-          class="api-textarea"
-          id="api-body"
-          placeholder='Body (JSON): {"key": "value"}'></textarea>
-        <button class="pass-btn" id="btn-send">Send</button>
-        <div class="api-status" id="api-status"></div>
-        <pre class="api-response" id="api-response">
-Response এখানে দেখাবে...</pre
-        >
-      </div>
-
-      <!-- JSON Screen -->
-      <div id="json-screen" class="screen hidden">
-        <div class="header">
-          <button class="back-btn" id="back-json">← Back</button
-          ><span class="title">JSON Formatter</span>
-        </div>
-        <textarea
-          class="api-textarea"
-          id="json-input"
-          placeholder="JSON paste করুন..."></textarea>
-        <button class="pass-btn" id="btn-format-json">Format</button>
-        <button class="pass-btn secondary" id="btn-copy-json">Copy</button>
-        <pre class="api-response" id="json-output">Output এখানে দেখাবে...</pre>
-      </div>
-
-      <!-- Base64 Screen -->
-      <div id="base64-screen" class="screen hidden">
-        <div class="header">
-          <button class="back-btn" id="back-base64">← Back</button
-          ><span class="title">Base64</span>
-        </div>
-        <textarea
-          class="api-textarea"
-          id="base64-input"
-          placeholder="Text লিখুন..."></textarea>
-        <button class="pass-btn" id="btn-encode">Encode</button>
-        <button class="pass-btn secondary" id="btn-decode">Decode</button>
-        <pre class="api-response" id="base64-output">
-Output এখানে দেখাবে...</pre
-        >
-      </div>
-
-      <!-- Regex Screen -->
-      <div id="regex-screen" class="screen hidden">
-        <div class="header">
-          <button class="back-btn" id="back-regex">← Back</button
-          ><span class="title">Regex Tester</span>
-        </div>
-        <input
-          class="api-url-input"
-          id="regex-pattern"
-          type="text"
-          placeholder="Pattern: ^[a-z]+$"
-          style="margin-bottom: 8px" />
-        <textarea
-          class="api-textarea"
-          id="regex-text"
-          placeholder="Test text লিখুন..."></textarea>
-        <button class="pass-btn" id="btn-test-regex">Test</button>
-        <div class="api-response" id="regex-output">Result এখানে দেখাবে...</div>
-      </div>
-
-      <!-- JWT Screen -->
-      <div id="jwt-screen" class="screen hidden">
-        <div class="header">
-          <button class="back-btn" id="back-jwt">← Back</button
-          ><span class="title">JWT Decoder</span>
-        </div>
-        <textarea
-          class="api-textarea"
-          id="jwt-input"
-          placeholder="JWT token paste করুন..."></textarea>
-        <button class="pass-btn" id="btn-decode-jwt">Decode</button>
-        <pre class="api-response" id="jwt-output">Output এখানে দেখাবে...</pre>
-      </div>
-
-      <!-- Storage Screen -->
-      <div id="storage-screen" class="screen hidden">
-        <div class="header">
-          <button class="back-btn" id="back-storage">← Back</button
-          ><span class="title">Local Storage</span>
-        </div>
-        <button class="pass-btn" id="btn-load-storage">Load Storage</button>
-        <div id="storage-list" class="storage-list"></div>
-      </div>
-
-      <!-- Timestamp Screen -->
-      <div id="timestamp-screen" class="screen hidden">
-        <div class="header">
-          <button class="back-btn" id="back-timestamp">← Back</button
-          ><span class="title">Timestamp</span>
-        </div>
-        <div class="pass-row">
-          <span class="pass-label">এখনের সময়</span
-          ><span
-            id="current-ts"
-            style="
-              font-family: monospace;
-              font-size: 12px;
-              color: rgba(255, 255, 255, 0.8);
-            "></span>
-        </div>
-        <input
-          class="api-url-input"
-          id="ts-input"
-          type="number"
-          placeholder="Unix timestamp..."
-          style="margin: 10px 0" />
-        <button class="pass-btn" id="btn-convert-ts">Convert</button>
-        <div class="api-response" id="ts-output">Result এখানে দেখাবে...</div>
-      </div>
-
-      <!-- CSS Unit Screen -->
-      <div id="css-screen" class="screen hidden">
-        <div class="header">
-          <button class="back-btn" id="back-css">← Back</button
-          ><span class="title">CSS Unit Converter</span>
-        </div>
-        <div class="pass-row">
-          <span class="pass-label">Base font (px)</span
-          ><input
-            class="input-number"
-            id="base-font"
-            type="number"
-            value="16" />
-        </div>
-        <input
-          class="api-url-input"
-          id="css-value"
-          type="number"
-          placeholder="Value লিখুন..."
-          style="margin: 10px 0" />
-        <div class="pass-row">
-          <span class="pass-label">From</span
-          ><select class="method-select" id="css-from">
-            <option>px</option>
-            <option>rem</option>
-            <option>em</option>
-          </select>
-        </div>
-        <div class="pass-row">
-          <span class="pass-label">To</span
-          ><select class="method-select" id="css-to">
-            <option>rem</option>
-            <option>px</option>
-            <option>em</option>
-          </select>
-        </div>
-        <button class="pass-btn" id="btn-convert-css">Convert</button>
-        <div class="api-response" id="css-output">Result এখানে দেখাবে...</div>
-      </div>
-
-      <!-- Settings Screen -->
-      <div id="settings-screen" class="screen hidden">
-        <div class="header">
-          <button class="back-btn" id="back-settings">← Back</button
-          ><span class="title">Settings</span>
-        </div>
-        <div class="settings-section-label">Keyboard Shortcut</div>
-        <div class="shortcut-box">
-          <span class="pass-label">DevBuddy খুলুন</span>
-          <div class="shortcut-keys">
-            <span class="key">Ctrl</span><span class="key-plus">+</span>
-            <span class="key">Shift</span><span class="key-plus">+</span>
-            <span class="key">Y</span>
-          </div>
-        </div>
-        <a class="shortcut-link" id="btn-change-shortcut"
-          >Shortcut পরিবর্তন করুন →</a
-        >
-        <div class="settings-section-label" style="margin-top: 16px">
-          Save Button
-        </div>
-        <div class="pass-row">
-          <span class="pass-label">পেজে Save button দেখাবে?</span>
-          <input type="checkbox" id="toggle-save-btn" checked />
-        </div>
-      </div>
-    </div>
-    <script src="popup.js"></script>
-  </body>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DevBuddy</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+<svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="i-code" viewBox="0 0 24 24"><path d="m8 8-4 4 4 4m8-8 4 4-4 4M14 4l-4 16"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m16 16 4 4"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v10H3z"/></symbol>
+  <symbol id="i-external" viewBox="0 0 24 24"><path d="M13 5h6v6m0-6-9 9M19 13v5a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3m-9 0 1 13h10l1-13M10 11v6m4-6v6"/></symbol>
+  <symbol id="i-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+  <symbol id="i-braces" viewBox="0 0 24 24"><path d="M9 4H7a2 2 0 0 0-2 2v4l-2 2 2 2v4a2 2 0 0 0 2 2h2m6-16h2a2 2 0 0 1 2 2v4l2 2-2 2v4a2 2 0 0 1-2 2h-2"/></symbol>
+  <symbol id="i-binary" viewBox="0 0 24 24"><path d="M5 5v14m-2 0h4M12 5a3 3 0 0 1 0 6 3 3 0 0 1 0-6Zm0 8a3 3 0 0 1 0 6 3 3 0 0 1 0-6Zm7-8v14m-2 0h4"/></symbol>
+  <symbol id="i-badge" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 9h8M8 13h5m-5 4h3"/></symbol>
+  <symbol id="i-regex" viewBox="0 0 24 24"><path d="M5 12h.01M12 5v14m-7-7 7-7 7 7-7 7"/></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="9" r="4"/><path d="m11 12 9 9m-3-3 2-2m-5-1 2-2"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-ruler" viewBox="0 0 24 24"><path d="m4 16 12-12 4 4L8 20zM12 8l2 2m-5 1 2 2m-5 1 2 2"/></symbol>
+  <symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18h1a2 2 0 0 0 2-2 2 2 0 0 0-.5-1.4A2 2 0 0 1 16 14h2a3 3 0 0 0 3-3 8 8 0 0 0-9-8Z"/><path d="M7 12h.01M9 7h.01M15 7h.01M18 11h.01"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c-3 3-3 15 0 18m0-18c3 3 3 15 0 18"/></symbol>
+  <symbol id="i-database" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 2 16 2 16 0V5M4 12c0 3 16 3 16 0"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-2 2m3 3a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l2-2"/></symbol>
+  <symbol id="i-hash" viewBox="0 0 24 24"><path d="M9 3 6 21m12-18-3 18M3 9h18M2 15h18"/></symbol>
+</svg>
+<div class="app">
+  <header class="topbar">
+    <div class="brand"><span class="brand-icon"><img src="../icons/devbuddy-48.png" alt=""></span><strong>DevBuddy</strong></div>
+    <button class="icon-button" id="open-shortcuts" type="button" aria-label="Keyboard shortcuts" title="Keyboard shortcuts"><svg><use href="#i-badge"/></svg></button>
+  </header>
+  <main id="home-screen" class="screen">
+    <div class="search-wrap"><svg><use href="#i-search"/></svg><input id="site-search" type="search" placeholder="Search tools and pages" aria-label="Search tools and saved pages" autocomplete="off"><kbd id="search-hint">⌘ K</kbd></div>
+    <section class="section" id="ai-section"><div class="section-head"><h2>AI assistants</h2><button class="text-button" id="add-ai" type="button"><svg><use href="#i-plus"/></svg>Add</button></div><div class="ai-row" id="ai-grid"></div></section>
+    <section class="section" id="tools-section"><div class="section-head"><h2>Tools</h2><button class="text-button" id="show-all-tools" type="button">Show all</button></div><div class="tool-list" id="tool-grid"></div><p class="empty hidden" id="tools-empty">No matching tools</p></section>
+    <section class="section" id="pages-section"><div class="section-head"><h2>Saved pages</h2><div class="head-actions"><button class="icon-button" id="copy-page-link" type="button" aria-label="Copy current page as Markdown link" title="Copy Markdown link"><svg><use href="#i-link"/></svg></button><button class="icon-button" id="new-folder" type="button" aria-label="New folder" title="New folder"><svg><use href="#i-folder"/></svg></button><button class="text-button" id="save-current" type="button"><svg><use href="#i-plus"/></svg>Save tab</button></div></div><div class="folder-bar"><select id="folder-filter" aria-label="Filter saved pages by folder"></select><button class="icon-button" id="manage-folder" type="button" aria-label="Manage selected folder" title="Manage selected folder"><svg><use href="#i-more"/></svg></button></div><div class="site-list" id="site-list"></div></section>
+  </main>
+  <section id="detail-screen" class="screen hidden" aria-label="Tool detail"><div class="detail-header"><button class="back-button" id="back-tool" type="button"><svg><use href="#i-back"/></svg>Tools</button><h1 id="tool-title"></h1></div><div id="tool-body"></div></section>
+  <div id="toast" role="status" aria-live="polite"><span id="toast-text"></span><button id="undo-button" type="button" class="hidden">Undo</button></div>
+</div>
+<dialog id="palette" aria-label="Command palette"><div class="palette-search"><svg><use href="#i-search"/></svg><input id="palette-input" type="search" placeholder="Search commands, tools, pages" aria-label="Search commands" autocomplete="off"><button class="icon-button" id="close-palette" type="button" aria-label="Close command palette"><svg><use href="#i-close"/></svg></button></div><div id="palette-results" role="listbox" aria-label="Search results"></div><p class="palette-help">↑ ↓ Navigate · Enter Open · Esc Close · Alt+1–6 Quick tools</p></dialog>
+<dialog id="form-dialog" aria-labelledby="form-title"><div class="form-head"><h2 id="form-title"></h2><button class="icon-button" id="close-form" type="button" aria-label="Close form"><svg><use href="#i-close"/></svg></button></div><form id="form-fields" class="form-stack"></form></dialog>
+<script src="popup.js"></script>
+</body>
 </html>
