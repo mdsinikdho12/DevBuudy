@@ -1,5 +1,10 @@
-branch_structure.json
-temp_auto_push.bat
-temp_interactive_push.bat
-config.bat
-node_modules
+# Local editor and operating-system files
+.vscode/
+.DS_Store
+
+# Generated packages and signing keys
+*.crx
+*.pem
+
+# Local dependencies, if used for development
+node_modules/
